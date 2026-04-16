@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Tarefa</title>
+</head>
+<body>
+    <h1>Editar Tarefa</h1>
+    <form action="{{ url_for('tasks.update_task', task_id=task.id) }}" method="POST">
+        <div>
+            <label for="title">Título</label>
+            <input type="text" name="title" value="{{ task.title }}" required>
+        </div>
+        <div>
+            <label for="description">Descrição</label>
+            <textarea name="description" required>{{ task.description }}</textarea>
+        </div>
+        <div>
+            <label for="status">Status</label>
+            <select name ="status" id="st">
+                <option value="Pendente">Pendente</option>
+                <option value="Em Progresso">Em Progresso</option>
+                <option value="Concluida">Concluída</option>
+            </select>
+
+        </div>
+        <button type="submit" name="Status" value="{{status}}" required>Atualizar</button>
+    </form>
+</body>
+</html>
